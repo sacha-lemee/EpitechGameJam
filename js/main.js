@@ -7,12 +7,12 @@
 
 import { TURN_DELAY_MS } from './config.js';
 import { canFlip, createGame, flipCard, hasTwoSelected, isFinished, resolveSelection } from './game.js';
-import { hideEnd, renderBoard, renderStatus, showEnd } from './ui.js';
+import { hideEnd, renderBoard, renderStatus, showEnd, updateBoard } from './ui.js';
 
 let game = createGame();
 
 function refresh() {
-    renderBoard(game, handleCardClick);
+    updateBoard(game);
     renderStatus(game);
 }
 
@@ -38,7 +38,8 @@ function handleCardClick(index) {
 function startGame() {
     game = createGame();
     hideEnd();
-    refresh();
+    renderBoard(game, handleCardClick);
+    renderStatus(game);
 }
 
 document.getElementById('replay').addEventListener('click', startGame);

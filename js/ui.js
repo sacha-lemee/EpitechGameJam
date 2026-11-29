@@ -23,9 +23,8 @@ function cardClassName(card) {
     return card.flipped ? 'card flipped' : 'card';
 }
 
-function buildFace(className, source) {
+function buildImage(source) {
     const image = document.createElement('img');
-    image.className = className;
     image.src = source;
     image.alt = '';
     return image;
@@ -33,23 +32,31 @@ function buildFace(className, source) {
 
 function buildSymbol(symbol) {
     const element = document.createElement('span');
-    element.className = 'card-front card-symbol';
+    element.className = 'card-symbol';
     element.textContent = symbol;
     return element;
 }
 
+function buildFace(className, content) {
+    const face = document.createElement('div');
+    face.className = `card-face ${className}`;
+    face.appendChild(content);
+    return face;
+}
+
 function buildFront(card) {
-    if (card.symbol) {
-        return buildSymbol(card.symbol);
-    }
-    return buildFace('card-front', fruitPath(card.fruit));
+    const content = card.symbol ? buildSymbol(card.symbol) : buildImage(fruitPath(card.fruit));
+    return buildFace('card-front', content);
 }
 
 function buildCard(card, index, onCardClick) {
     const button = document.createElement('button');
+    const inner = document.createElement('div');
     button.className = cardClassName(card);
-    button.appendChild(buildFront(card));
-    button.appendChild(buildFace('card-back', LOGO_PATH));
+    inner.className = 'card-inner';
+    inner.appendChild(buildFront(card));
+    inner.appendChild(buildFace('card-back', buildImage(LOGO_PATH)));
+    button.appendChild(inner);
     button.addEventListener('click', () => onCardClick(index));
     return button;
 }
@@ -59,6 +66,13 @@ export function renderBoard(game, onCardClick) {
     board.innerHTML = '';
     game.cards.forEach((card, index) => {
         board.appendChild(buildCard(card, index, onCardClick));
+    });
+}
+
+export function updateBoard(game) {
+    const buttons = byId('board').children;
+    game.cards.forEach((card, index) => {
+        buttons[index].className = cardClassName(card);
     });
 }
 
