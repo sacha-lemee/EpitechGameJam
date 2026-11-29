@@ -4,7 +4,7 @@ A memory game in HTML5. Find the pairs of fruits.
 
 ![Screenshot of the game](docs/preview.png)
 
-Made for the Epitech Game Jam by *Ariel Amriou* and *Sacha Lemée*.
+Made for the Epitech Game Jam by *Ariel Amriou* (ariel.amriou@epitech.eu) and *Sacha Lemée* (sacha.lemee@epitech.eu).
 
 ## Game Jam requirements
 
