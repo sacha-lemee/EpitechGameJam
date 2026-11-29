@@ -1,0 +1,134 @@
+/*
+** EPITECH PROJECT, 2026
+** EpitechGameJam
+** File description:
+** style
+*/
+
+:root {
+    --background: #1a1a1a;
+    --card-back: #2e2e2e;
+    --card-front: #f4f1e8;
+    --accent: #ffffff;
+    --card-size: 96px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--accent);
+    font-family: 'Courier New', monospace;
+    text-align: center;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo {
+    height: 48px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.status {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin: 16px 0;
+    font-size: 1.1rem;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, var(--card-size));
+    gap: 10px;
+    justify-content: center;
+}
+
+.card {
+    width: var(--card-size);
+    height: var(--card-size);
+    padding: 8px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    background: var(--card-back);
+    cursor: pointer;
+}
+
+.card img {
+    width: 100%;
+    image-rendering: pixelated;
+}
+
+.card .card-front {
+    display: none;
+}
+
+.card-symbol {
+    width: 100%;
+    color: #1a1a1a;
+    font-size: 3.4rem;
+    line-height: 78px;
+}
+
+.card.flipped,
+.card.matched {
+    background: var(--card-front);
+}
+
+.card.flipped .card-front,
+.card.matched .card-front {
+    display: block;
+}
+
+.card.flipped .card-back,
+.card.matched .card-back {
+    display: none;
+}
+
+.card.matched {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.end {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.end[hidden] {
+    display: none;
+}
+
+.medal {
+    width: 128px;
+    image-rendering: pixelated;
+}
+
+button#replay {
+    padding: 10px 24px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    cursor: pointer;
+}
